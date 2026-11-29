@@ -1,6 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
+import type { QuizSession } from './lib/session.ts';
+import { DEFAULT_DATA, saveData } from './lib/storage.ts';
 
 vi.mock('./data/questions.ts', async () => {
   const { makeQuestion } = await import('./test-helpers.ts');
@@ -237,6 +239,83 @@ describe('模擬試験モード', () => {
     click('続きから再開');
     expect(screen.getByText('模擬試験の結果')).toBeTruthy();
     expect(screen.getByText(/3問中 1問 正解/)).toBeTruthy();
+  });
+});
+
+describe('途中の回に、アプリの更新で削除された問題が残っている場合', () => {
+  /** 問題データにない ID（deleted）を含む途中の回が保存された状態でアプリを開き、再開する。 */
+  const resume = (session: Pick<QuizSession, 'mode' | 'questionIds'> & Partial<QuizSession>) => {
+    saveData({
+      ...DEFAULT_DATA,
+      session: {
+        choiceOrder: {},
+        answers: {},
+        results: {},
+        index: 0,
+        startedAt: Date.now(),
+        ...session,
+      },
+    });
+    render(<App />);
+    click('続きから再開');
+  };
+  /** 削除される前に正解していた問題。結果に数えるなら、問題数と正答数が1ずつ増える。 */
+  const answeredBeforeDeletion = { answers: { deleted: ['a'] }, results: { deleted: true } };
+
+  it('練習：削除された問題が最後にあっても結果へ進め、その問題は問題数と正答数に数えない', () => {
+    resume({ mode: 'practice', questionIds: ['t1', 'deleted'], ...answeredBeforeDeletion });
+    answer(true);
+    click('次の問題');
+    expect(screen.getByText('この問題は削除されました。')).toBeTruthy();
+
+    click('結果を見る');
+    expect(screen.getByText('練習の結果')).toBeTruthy();
+    expect(screen.getByText(/1問中 1問 正解/)).toBeTruthy();
+  });
+
+  it('練習：削除された問題が途中にあると次の問題へ進み、結果での数え方は最後にある場合と同じ', () => {
+    resume({ mode: 'practice', questionIds: ['t1', 'deleted', 't2'], ...answeredBeforeDeletion });
+    answer(true);
+    click('次の問題');
+    expect(screen.getByText('この問題は削除されました。')).toBeTruthy();
+
+    click('次へ');
+    expect(screen.getByText('3 / 3')).toBeTruthy();
+    answer(false);
+    click('結果を見る');
+    expect(screen.getByText(/2問中 1問 正解/)).toBeTruthy();
+  });
+
+  it('模擬試験：削除された問題が最後にあっても、問題の一覧から採点して結果へ進める', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    resume({
+      mode: 'exam',
+      questionIds: ['t1', 'deleted'],
+      answers: { deleted: ['a'] },
+      deadline: Date.now() + 60_000,
+    });
+    click(/選択肢 a/);
+    click('次へ');
+    expect(screen.getByText('この問題は削除されました。')).toBeTruthy();
+
+    click('採点へ');
+    const dialog = screen.getByRole('dialog', { name: '問題の一覧' });
+    fireEvent.click(within(dialog).getByRole('button', { name: '採点する' }));
+    expect(screen.getByText('模擬試験の結果')).toBeTruthy();
+    expect(screen.getByText(/1問中 1問 正解/)).toBeTruthy();
+  });
+
+  it('模擬試験：最後にある削除された問題の画面から、問題の一覧でほかの問題へ戻れる', () => {
+    resume({
+      mode: 'exam',
+      questionIds: ['t1', 'deleted'],
+      index: 1,
+      deadline: Date.now() + 60_000,
+    });
+    click('採点へ');
+    click(/^1問目/);
+    expect(screen.getByText('1 / 2')).toBeTruthy();
+    expect(screen.getByText('t1 の問題文')).toBeTruthy();
   });
 });
 

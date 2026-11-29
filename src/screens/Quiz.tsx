@@ -32,20 +32,7 @@ export function Quiz(props: Props) {
     window.scrollTo?.({ top: 0 });
   }, [session.index]);
 
-  if (!question) {
-    return (
-      <div className="screen">
-        <p>この問題は削除されました。</p>
-        <button
-          type="button"
-          className="button primary"
-          onClick={() => props.onMove(session.index + 1)}
-        >
-          次へ
-        </button>
-      </div>
-    );
-  }
+  if (!question) return <DeletedQuestion {...props} />;
 
   return (
     <div className="screen quiz">
@@ -103,6 +90,38 @@ export function Quiz(props: Props) {
           キャンセル
         </button>
       </Sheet>
+    </div>
+  );
+}
+
+/** 途中の回を保存した後にアプリが更新され、問題が削除されていた場合に表示する。 */
+function DeletedQuestion({ session, progress, onMove, onFinish }: Props) {
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const isExam = session.mode === 'exam';
+  const isLast = session.index === session.questionIds.length - 1;
+  // 最後の問題では次の問題がないため、削除されていない最後の問題と同じ方法で回を終える
+  const forward = !isLast
+    ? { label: '次へ', run: () => onMove(session.index + 1) }
+    : isExam
+      ? { label: '採点へ', run: () => setPaletteOpen(true) }
+      : { label: '結果を見る', run: () => onFinish() };
+
+  return (
+    <div className="screen">
+      <p>この問題は削除されました。</p>
+      <button type="button" className="button primary" onClick={forward.run}>
+        {forward.label}
+      </button>
+      {isExam && (
+        <ExamPalette
+          session={session}
+          progress={progress}
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onMove={onMove}
+          onFinish={onFinish}
+        />
+      )}
     </div>
   );
 }
@@ -190,7 +209,6 @@ function ExamBody({
   if (!question) return null;
   const isFirst = session.index === 0;
   const isLast = session.index === session.questionIds.length - 1;
-  const unanswered = session.questionIds.filter((id) => !session.answers[id]?.length).length;
 
   return (
     <>
@@ -232,44 +250,70 @@ function ExamBody({
         )}
       </div>
 
-      <Sheet open={paletteOpen} title="問題の一覧" onClose={() => setPaletteOpen(false)}>
-        <p className="hint">未回答 {unanswered}問・★は見直しの印。番号をタップすると移動します。</p>
-        <div className="palette">
-          {session.questionIds.map((id, i) => {
-            const done = Boolean(session.answers[id]?.length);
-            const star = progress.marked.includes(id);
-            return (
-              <button
-                type="button"
-                key={id}
-                className={`palette-item ${done ? 'is-done' : ''} ${i === session.index ? 'is-current' : ''}`}
-                onClick={() => {
-                  onMove(i);
-                  setPaletteOpen(false);
-                }}
-                aria-label={`${i + 1}問目${done ? '（回答済み）' : '（未回答）'}${star ? '（見直し）' : ''}`}
-              >
-                {i + 1}
-                {star && <span className="palette-star">★</span>}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          className="button primary block"
-          onClick={() => {
-            const msg =
-              unanswered > 0
-                ? `未回答の問題が${unanswered}問あります。採点しますか？ 未回答は不正解になります。`
-                : '採点しますか？';
-            if (confirm(msg)) onFinish();
-          }}
-        >
-          採点する
-        </button>
-      </Sheet>
+      <ExamPalette
+        session={session}
+        progress={progress}
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onMove={onMove}
+        onFinish={onFinish}
+      />
     </>
+  );
+}
+
+/** 模擬試験の問題の一覧。ほかの問題への移動と採点を行う。 */
+function ExamPalette({
+  session,
+  progress,
+  open,
+  onClose,
+  onMove,
+  onFinish,
+}: Pick<Props, 'session' | 'progress' | 'onMove' | 'onFinish'> & {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const unanswered = session.questionIds.filter((id) => !session.answers[id]?.length).length;
+
+  return (
+    <Sheet open={open} title="問題の一覧" onClose={onClose}>
+      <p className="hint">未回答 {unanswered}問・★は見直しの印。番号をタップすると移動します。</p>
+      <div className="palette">
+        {session.questionIds.map((id, i) => {
+          const done = Boolean(session.answers[id]?.length);
+          const star = progress.marked.includes(id);
+          return (
+            <button
+              type="button"
+              key={id}
+              className={`palette-item ${done ? 'is-done' : ''} ${i === session.index ? 'is-current' : ''}`}
+              onClick={() => {
+                onMove(i);
+                onClose();
+              }}
+              aria-label={`${i + 1}問目${done ? '（回答済み）' : '（未回答）'}${star ? '（見直し）' : ''}`}
+            >
+              {i + 1}
+              {star && <span className="palette-star">★</span>}
+            </button>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        className="button primary block"
+        onClick={() => {
+          const msg =
+            unanswered > 0
+              ? `未回答の問題が${unanswered}問あります。採点しますか？ 未回答は不正解になります。`
+              : '採点しますか？';
+          if (confirm(msg)) onFinish();
+        }}
+      >
+        採点する
+      </button>
+    </Sheet>
   );
 }
 
