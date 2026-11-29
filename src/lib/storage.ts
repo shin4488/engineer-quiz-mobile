@@ -36,6 +36,17 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 
 const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 
+const isStringArray = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+const isBoolean = (v: unknown): v is boolean => typeof v === 'boolean';
+
+const isRecordOf = <T>(v: unknown, isValue: (x: unknown) => x is T): v is Record<string, T> =>
+  isRecord(v) && Object.values(v).every(isValue);
+
+const isOptionalNumber = (v: unknown): v is number | undefined =>
+  v === undefined || typeof v === 'number';
+
 function parseProgress(v: unknown): Progress | null {
   if (!isRecord(v) || !isRecord(v.stats) || !Array.isArray(v.marked)) return null;
   const stats: Record<string, QuestionStat> = {};
@@ -65,13 +76,27 @@ function parseFilter(v: unknown): QuestionFilter {
   };
 }
 
+/** 画面は途中の回の中身を型のとおりに扱うため、型に合わないものが1つでもあれば、途中の回がないものとして扱う。 */
 function parseSession(v: unknown): QuizSession | null {
   if (!isRecord(v)) return null;
   if (v.mode !== 'practice' && v.mode !== 'exam') return null;
-  if (!Array.isArray(v.questionIds) || !isRecord(v.choiceOrder) || !isRecord(v.answers))
+  if (!isStringArray(v.questionIds)) return null;
+  if (!isRecordOf(v.choiceOrder, isStringArray) || !isRecordOf(v.answers, isStringArray))
     return null;
-  if (!isRecord(v.results) || !isCount(v.index) || typeof v.startedAt !== 'number') return null;
-  return v as unknown as QuizSession;
+  if (!isRecordOf(v.results, isBoolean)) return null;
+  if (!isCount(v.index) || typeof v.startedAt !== 'number') return null;
+  if (!isOptionalNumber(v.deadline) || !isOptionalNumber(v.finishedAt)) return null;
+  return {
+    mode: v.mode,
+    questionIds: v.questionIds,
+    choiceOrder: v.choiceOrder,
+    answers: v.answers,
+    results: v.results,
+    index: v.index,
+    startedAt: v.startedAt,
+    ...(v.deadline !== undefined ? { deadline: v.deadline } : {}),
+    ...(v.finishedAt !== undefined ? { finishedAt: v.finishedAt } : {}),
+  };
 }
 
 function parseHistory(v: unknown): SessionSummary[] {
