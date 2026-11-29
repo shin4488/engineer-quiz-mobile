@@ -269,4 +269,40 @@ describe('データ', () => {
     click('出題');
     expect(screen.getByText('練習の途中です')).toBeTruthy();
   });
+
+  it('途中の回が壊れているデータを読み込んでも画面を表示し、途中の回はないものとして扱う', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<App />);
+    click('データ');
+    // 回答は選択肢の記号の配列として書き出される。書き出したファイルを手で編集し、null にした場合
+    const broken = {
+      app: 'pde-quiz',
+      version: 1,
+      progress: {
+        stats: { t1: { correct: 1, wrong: 0, lastResult: 'correct', lastAnsweredAt: 1 } },
+        marked: [],
+      },
+      session: {
+        mode: 'exam',
+        questionIds: ['t1', 't2'],
+        choiceOrder: { t1: ['a', 'b', 'c', 'd'], t2: ['a', 'b', 'c', 'd'] },
+        answers: { t1: null },
+        results: {},
+        index: 0,
+        startedAt: Date.now(),
+        deadline: Date.now() + 60_000,
+      },
+      history: [],
+      prefs: {},
+    };
+    fireEvent.change(screen.getByPlaceholderText('コピーしたデータを貼り付け'), {
+      target: { value: JSON.stringify(broken) },
+    });
+    click('貼り付けたデータを読み込む');
+    expect(screen.getByText('解いた問題 1問・見直しの印 0問')).toBeTruthy();
+
+    click('出題');
+    expect(screen.getByRole('button', { name: '練習を始める' })).toBeTruthy();
+    expect(screen.queryByText('模擬試験の途中です')).toBeNull();
+  });
 });

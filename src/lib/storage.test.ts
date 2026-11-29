@@ -70,6 +70,50 @@ const savedByEarlierVersion = {
   },
 };
 
+/** このアプリが保存・書き出しする途中の回。保存される JSON のとおりに書く。 */
+const savedSessions = {
+  練習の途中: {
+    mode: 'practice',
+    questionIds: ['design-security-001', 'store-selection-002'],
+    choiceOrder: {
+      'design-security-001': ['c', 'a', 'd', 'b'],
+      'store-selection-002': ['b', 'd', 'a', 'c'],
+    },
+    answers: { 'design-security-001': ['c'] },
+    results: { 'design-security-001': true },
+    index: 1,
+    startedAt: 1000,
+  },
+  // 複数選択の問題で選択をすべて外すと、回答は空の配列になる
+  模擬試験の途中: {
+    mode: 'exam',
+    questionIds: ['design-security-001', 'store-selection-002'],
+    choiceOrder: {
+      'design-security-001': ['c', 'a', 'd', 'b'],
+      'store-selection-002': ['b', 'd', 'a', 'c'],
+    },
+    answers: { 'design-security-001': ['a', 'c'], 'store-selection-002': [] },
+    results: {},
+    index: 0,
+    startedAt: 1000,
+    deadline: 7201000,
+  },
+  採点した模擬試験: {
+    mode: 'exam',
+    questionIds: ['design-security-001'],
+    choiceOrder: { 'design-security-001': ['c', 'a', 'd', 'b'] },
+    answers: { 'design-security-001': ['a'] },
+    results: { 'design-security-001': false },
+    index: 0,
+    startedAt: 1000,
+    deadline: 7201000,
+    finishedAt: 5000,
+  },
+};
+
+const exportedWith = (session: unknown) =>
+  JSON.stringify({ app: 'pde-quiz', version: 1, ...savedByEarlierVersion, session });
+
 describe('loadData / saveData', () => {
   it('保存したデータを、次回の起動時に同じ内容で読み込む', () => {
     const storage = new MemoryStorage();
@@ -140,6 +184,48 @@ describe('exportData / importData', () => {
     expect(importData(JSON.stringify(bad))).toEqual({
       ok: false,
       message: 'データの形式が正しくありません。',
+    });
+  });
+});
+
+describe('途中の回の読み込み', () => {
+  it.each(Object.entries(savedSessions))(
+    '%s：保存したデータ・書き出したデータを、同じ内容で読み込む',
+    (_, session) => {
+      const storage = new MemoryStorage();
+      storage.setItem('pde-quiz:v1', JSON.stringify({ ...savedByEarlierVersion, session }));
+      expect(loadData(storage)).toEqual({ ...sample, session });
+      expect(importData(exportedWith(session))).toEqual({ ok: true, data: { ...sample, session } });
+    },
+  );
+
+  // 画面は、問題ID・選択肢の記号を文字列の配列、正誤を真偽値、時刻を数値として扱う
+  const valid = savedSessions.採点した模擬試験;
+  it.each([
+    ['出題モードが練習・模擬試験のどちらでもない', { mode: 'review' }],
+    ['問題IDの一覧が配列でない', { questionIds: 'design-security-001' }],
+    ['問題IDに文字列でないものがある', { questionIds: ['design-security-001', 2] }],
+    ['選択肢の表示順が配列でない', { choiceOrder: { 'design-security-001': 'cadb' } }],
+    [
+      '選択肢の表示順に文字列でないものがある',
+      { choiceOrder: { 'design-security-001': ['c', 1] } },
+    ],
+    ['回答が配列でない（null）', { answers: { 'design-security-001': null } }],
+    ['回答が配列でない（文字列）', { answers: { 'design-security-001': 'a' } }],
+    ['回答に文字列でないものがある', { answers: { 'design-security-001': [1] } }],
+    ['正誤が真偽値でない', { results: { 'design-security-001': 'false' } }],
+    ['現在の位置が0以上の整数でない', { index: -1 }],
+    ['開始時刻が数値でない', { startedAt: '2026-01-01T00:00:00.000Z' }],
+    ['制限時刻が数値でない', { deadline: '2026-01-01T02:00:00.000Z' }],
+    ['終了時刻が数値でない', { finishedAt: null }],
+  ])('%sとき、途中の回は読み込まず、成績などのほかのデータは読み込む', (_, broken) => {
+    const session = { ...valid, ...broken };
+    const storage = new MemoryStorage();
+    storage.setItem('pde-quiz:v1', JSON.stringify({ ...savedByEarlierVersion, session }));
+    expect(loadData(storage)).toEqual({ ...sample, session: null });
+    expect(importData(exportedWith(session))).toEqual({
+      ok: true,
+      data: { ...sample, session: null },
     });
   });
 });
