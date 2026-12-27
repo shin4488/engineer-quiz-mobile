@@ -1,397 +1,397 @@
 {
   "analyze-bi-004": {
     "hash": "73c8ecc0c33d6bc1",
-    "width": 328,
-    "height": 640
+    "width": 330,
+    "height": 473
   },
   "analyze-bi-010": {
     "hash": "8b0510c131aabd4b",
-    "width": 177,
-    "height": 488
+    "width": 193,
+    "height": 350
   },
   "analyze-bi-012": {
     "hash": "354dbabefb82b9b4",
-    "width": 313,
-    "height": 528
+    "width": 317,
+    "height": 407
   },
   "analyze-bi-013": {
     "hash": "3ea70b0fd0c092fc",
-    "width": 354,
-    "height": 464
+    "width": 349,
+    "height": 355
   },
   "analyze-bi-014": {
     "hash": "533ad500b9e0b772",
-    "width": 330,
-    "height": 638
+    "width": 328,
+    "height": 522
   },
   "analyze-bi-017": {
     "hash": "5665ee21721df128",
-    "width": 457,
-    "height": 773
+    "width": 435,
+    "height": 638
   },
   "analyze-ml-001": {
     "hash": "b3964afafe37be90",
-    "width": 415,
-    "height": 528
+    "width": 400,
+    "height": 440
   },
   "analyze-ml-010": {
     "hash": "cdbf4d9b1cbba156",
-    "width": 360,
-    "height": 592
+    "width": 335,
+    "height": 439
   },
   "analyze-ml-011": {
     "hash": "5139048b043f09e3",
-    "width": 568,
-    "height": 376
+    "width": 549,
+    "height": 345
   },
   "analyze-ml-016": {
     "hash": "593a9711dcc58de5",
-    "width": 404,
-    "height": 616
+    "width": 371,
+    "height": 497
   },
   "analyze-ml-017": {
     "hash": "7cd5105af84c8fc2",
-    "width": 471,
-    "height": 680
+    "width": 463,
+    "height": 548
   },
   "design-reliability-003": {
     "hash": "b1211a0ab77ec313",
-    "width": 392,
-    "height": 615
+    "width": 383,
+    "height": 533
   },
   "design-reliability-004": {
     "hash": "0b5ff0afb1ca2c25",
-    "width": 477,
-    "height": 442
+    "width": 444,
+    "height": 352
   },
   "design-reliability-006": {
     "hash": "82ed4a8dba1e5198",
-    "width": 308,
-    "height": 712
+    "width": 274,
+    "height": 565
   },
   "design-reliability-008": {
     "hash": "b9ab161e03cea2c0",
-    "width": 441,
-    "height": 373
+    "width": 383,
+    "height": 322
   },
   "design-reliability-011": {
     "hash": "8f85917ad973d227",
-    "width": 305,
-    "height": 688
+    "width": 313,
+    "height": 557
   },
   "design-reliability-014": {
     "hash": "3ed11a81cc66e3d1",
-    "width": 371,
-    "height": 328
+    "width": 361,
+    "height": 265
   },
   "design-reliability-015": {
     "hash": "b77999e51ab98f34",
-    "width": 360,
-    "height": 694
+    "width": 287,
+    "height": 495
   },
   "design-reliability-016": {
     "hash": "ac7c42cdbb2ec91b",
-    "width": 343,
-    "height": 488
+    "width": 346,
+    "height": 432
   },
   "design-reliability-021": {
     "hash": "d016320bb38650dc",
-    "width": 349,
-    "height": 464
+    "width": 390,
+    "height": 372
   },
   "design-reliability-023": {
     "hash": "713302f5e59bfc28",
-    "width": 559,
-    "height": 868
+    "width": 477,
+    "height": 670
   },
   "design-security-006": {
     "hash": "133c65c8638d6201",
-    "width": 387,
-    "height": 774
+    "width": 382,
+    "height": 553
   },
   "design-security-007": {
     "hash": "fbce440d09b9c047",
-    "width": 392,
-    "height": 528
+    "width": 360,
+    "height": 407
   },
   "design-security-010": {
     "hash": "d7ed5bc3a57f0a3d",
-    "width": 391,
-    "height": 592
+    "width": 447,
+    "height": 398
   },
   "design-security-016": {
     "hash": "7c57b23706aefe96",
-    "width": 436,
-    "height": 464
+    "width": 463,
+    "height": 385
   },
   "design-security-019": {
     "hash": "e846ae407ef08de0",
-    "width": 343,
-    "height": 416
+    "width": 349,
+    "height": 321
   },
   "design-security-022": {
     "hash": "3fdd845241614299",
-    "width": 436,
-    "height": 529
+    "width": 485,
+    "height": 404
   },
   "design-security-023": {
     "hash": "d753c74ac101c143",
-    "width": 378,
-    "height": 536
+    "width": 356,
+    "height": 425
   },
   "design-security-025": {
     "hash": "1f7ee61610d8b5ea",
-    "width": 470,
-    "height": 596
+    "width": 432,
+    "height": 548
   },
   "ingest-dataflow-003": {
     "hash": "bbebb68b36be96b3",
-    "width": 585,
-    "height": 668
+    "width": 572,
+    "height": 514
   },
   "ingest-dataflow-005": {
     "hash": "8cde72c408be9f7e",
-    "width": 369,
-    "height": 590
+    "width": 350,
+    "height": 421
   },
   "ingest-dataflow-007": {
     "hash": "a0d451b6047df609",
-    "width": 456,
-    "height": 493
+    "width": 356,
+    "height": 397
   },
   "ingest-dataflow-009": {
     "hash": "61fbed352e2f827b",
-    "width": 332,
-    "height": 624
+    "width": 391,
+    "height": 482
   },
   "ingest-dataflow-013": {
     "hash": "22bbefe97a253600",
-    "width": 513,
-    "height": 638
+    "width": 383,
+    "height": 542
   },
   "ingest-dataflow-018": {
     "hash": "7a75a8be3c14fcba",
-    "width": 408,
-    "height": 664
+    "width": 339,
+    "height": 528
   },
   "ingest-dataflow-022": {
     "hash": "f0d1017fb8bddbe1",
-    "width": 360,
-    "height": 376
+    "width": 343,
+    "height": 299
   },
   "ingest-dataflow-023": {
     "hash": "2448506e967f6698",
-    "width": 383,
-    "height": 536
+    "width": 356,
+    "height": 506
   },
   "ingest-dataflow-026": {
     "hash": "015bfa301c82b58c",
-    "width": 216,
-    "height": 629
+    "width": 212,
+    "height": 581
   },
   "ingest-dataflow-028": {
     "hash": "1abc5fae61ba3c4c",
-    "width": 360,
-    "height": 424
+    "width": 287,
+    "height": 391
   },
   "ingest-dataflow-029": {
     "hash": "c5e7d09c331096c8",
-    "width": 430,
-    "height": 464
+    "width": 454,
+    "height": 374
   },
   "ingest-services-004": {
     "hash": "110253ce83b8384f",
-    "width": 416,
-    "height": 600
+    "width": 426,
+    "height": 472
   },
   "ingest-services-005": {
     "hash": "6f25676f9f50ad79",
-    "width": 387,
-    "height": 400
+    "width": 403,
+    "height": 296
   },
   "ingest-services-007": {
     "hash": "33302264c0e7be20",
-    "width": 360,
-    "height": 464
+    "width": 330,
+    "height": 374
   },
   "ingest-services-008": {
     "hash": "8a22d892ae88c56f",
-    "width": 344,
-    "height": 599
+    "width": 335,
+    "height": 490
   },
   "ingest-services-010": {
     "hash": "a91800fc6631bfad",
-    "width": 643,
-    "height": 461
+    "width": 604,
+    "height": 372
   },
   "ingest-services-013": {
     "hash": "74942d70099a6461",
-    "width": 426,
-    "height": 220
+    "width": 407,
+    "height": 169
   },
   "ingest-services-018": {
     "hash": "443230bb3952385e",
-    "width": 210,
-    "height": 592
+    "width": 209,
+    "height": 465
   },
   "ingest-services-027": {
     "hash": "113f25b4d8d80fab",
-    "width": 202,
-    "height": 568
+    "width": 193,
+    "height": 448
   },
   "ingest-services-028": {
     "hash": "9b1f5bc86a6e27ba",
-    "width": 373,
-    "height": 640
+    "width": 368,
+    "height": 499
   },
   "ingest-services-029": {
     "hash": "ba18bd33fa226583",
-    "width": 386,
-    "height": 624
+    "width": 370,
+    "height": 516
   },
   "maintain-cost-005": {
     "hash": "a8099c6529cc759e",
-    "width": 365,
-    "height": 529
+    "width": 351,
+    "height": 404
   },
   "maintain-cost-007": {
     "hash": "e621bee49d45b748",
-    "width": 309,
-    "height": 616
+    "width": 325,
+    "height": 476
   },
   "maintain-cost-011": {
     "hash": "60f1d928c564e27b",
-    "width": 401,
-    "height": 440
+    "width": 383,
+    "height": 331
   },
   "maintain-cost-012": {
     "hash": "402093ff5c45531e",
-    "width": 327,
-    "height": 504
+    "width": 314,
+    "height": 404
   },
   "maintain-cost-015": {
     "hash": "56c0da076aa3f75e",
-    "width": 554,
-    "height": 312
+    "width": 471,
+    "height": 266
   },
   "maintain-cost-019": {
     "hash": "20409087f6675312",
-    "width": 413,
-    "height": 400
+    "width": 383,
+    "height": 382
   },
   "maintain-ops-001": {
     "hash": "88bfec0312ff5c2c",
-    "width": 558,
-    "height": 624
+    "width": 460,
+    "height": 514
   },
   "maintain-ops-012": {
     "hash": "b3595be7841b2547",
-    "width": 508,
-    "height": 813
+    "width": 471,
+    "height": 670
   },
   "maintain-ops-015": {
     "hash": "efc9e9fb283fdb05",
-    "width": 719,
-    "height": 611
+    "width": 669,
+    "height": 423
   },
   "maintain-ops-016": {
     "hash": "3bbc0e2255701088",
-    "width": 661,
-    "height": 328
+    "width": 641,
+    "height": 257
   },
   "maintain-ops-021": {
     "hash": "b088f5ee3f8181d4",
     "width": 241,
-    "height": 480
+    "height": 365
   },
   "store-selection-001": {
     "hash": "fdcc62c1fe65af5e",
-    "width": 385,
-    "height": 488
+    "width": 367,
+    "height": 432
   },
   "store-selection-005": {
     "hash": "270ce1eb17e2c080",
-    "width": 193,
-    "height": 576
+    "width": 197,
+    "height": 433
   },
   "store-selection-006": {
     "hash": "6af241876eed52d8",
-    "width": 413,
-    "height": 704
+    "width": 401,
+    "height": 603
   },
   "store-selection-007": {
     "hash": "c086c59aa340edbf",
-    "width": 392,
-    "height": 352
+    "width": 380,
+    "height": 274
   },
   "store-selection-014": {
     "hash": "2bcdc6eaab82ddd9",
-    "width": 658,
-    "height": 295
+    "width": 495,
+    "height": 219
   },
   "store-selection-017": {
     "hash": "4f8477e707eca786",
-    "width": 369,
-    "height": 400
+    "width": 343,
+    "height": 323
   },
   "store-selection-019": {
     "hash": "70d4d2f87d4f6495",
-    "width": 168,
-    "height": 544
+    "width": 113,
+    "height": 390
   },
   "store-selection-022": {
     "hash": "bc5ee028997b31a3",
-    "width": 617,
-    "height": 788
+    "width": 590,
+    "height": 682
   },
   "store-selection-024": {
     "hash": "8d641d3c127a7113",
-    "width": 253,
-    "height": 440
+    "width": 283,
+    "height": 327
   },
   "store-warehouse-011": {
     "hash": "4c98377f70bae63f",
-    "width": 581,
-    "height": 488
+    "width": 557,
+    "height": 421
   },
   "store-warehouse-012": {
     "hash": "88f6edc4fc1f2511",
-    "width": 441,
-    "height": 616
+    "width": 408,
+    "height": 512
   },
   "store-warehouse-013": {
     "hash": "75145261a3ab17af",
-    "width": 388,
-    "height": 464
+    "width": 383,
+    "height": 333
   },
   "store-warehouse-015": {
     "hash": "3b070a64ac1dd962",
-    "width": 481,
-    "height": 464
+    "width": 446,
+    "height": 407
   },
   "store-warehouse-016": {
     "hash": "2d01f6b6affb9af5",
-    "width": 400,
-    "height": 376
+    "width": 355,
+    "height": 291
   },
   "store-warehouse-017": {
     "hash": "33054749638f8fec",
-    "width": 589,
-    "height": 396
+    "width": 571,
+    "height": 306
   },
   "store-warehouse-018": {
     "hash": "d62ec257467b996e",
-    "width": 793,
-    "height": 436
+    "width": 774,
+    "height": 338
   },
   "store-warehouse-021": {
     "hash": "a8fa2497adad6c8d",
-    "width": 354,
-    "height": 720
+    "width": 346,
+    "height": 571
   },
   "store-warehouse-022": {
     "hash": "ce1d1756fec724d8",
-    "width": 296,
-    "height": 504
+    "width": 316,
+    "height": 397
   }
 }

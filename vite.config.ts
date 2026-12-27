@@ -57,6 +57,8 @@ export default defineConfig({
   build: {
     // 問題データを含む本体は大きくなるため、警告の上限を上げる
     chunkSizeWarningLimit: 2000,
+    // 問題の図は小さくても JavaScript に埋め込まず、別のファイルにする。埋め込むと、図を開かなくても起動時に読み込まれる
+    assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
   },
   test: {
     environment: 'jsdom',

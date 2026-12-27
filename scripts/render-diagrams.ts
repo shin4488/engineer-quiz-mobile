@@ -43,12 +43,19 @@ const FONT_FAMILY = [
   'sans-serif',
 ].join(', ');
 
-// Mermaid の既定（120px）では、日本語のラベルが語の途中で折り返されるため広げる
-const WRAPPING_WIDTH = 240;
+const FLOWCHART = {
+  // Mermaid の既定（120px）では、日本語のラベルが語の途中で折り返されるため広げる
+  wrappingWidth: 240,
+  // 既定では、スマートフォンの画面に収まらない図が多くなるため、箱の幅・間隔・余白を詰める
+  minNodeWidth: 0,
+  nodeSpacing: 30,
+  padding: 8,
+};
 
+// アプリはライト用とダーク用を同じ大きさで表示するため、文字や余白の大きさが同じテーマを組み合わせる（neutral と dark は違う）
 const THEMES = [
   { suffix: '', theme: 'neutral' },
-  { suffix: '.dark', theme: 'dark' },
+  { suffix: '.dark', theme: 'classic-dark' },
 ] as const;
 
 interface ManifestEntry {
@@ -119,16 +126,18 @@ if (targets.length) {
 
     mkdirSync(outDir, { recursive: true });
     for (const { id, code } of targets) {
-      let size = { width: 0, height: 0 };
+      let size: { width: number; height: number } | undefined;
       for (const { suffix, theme } of THEMES) {
         const result = await page.evaluate(
-          async ({ id, code, theme, fontFamily, wrappingWidth }) => {
+          async ({ id, code, theme, fontFamily, flowchart }) => {
             mermaid.initialize({
               startOnLoad: false,
               securityLevel: 'strict',
               theme,
               fontFamily,
-              flowchart: { wrappingWidth },
+              flowchart,
+              // 既定では色を CSS 変数で書き、その値を svg 要素の style 属性に置く。下で style 属性を外すため、色を直接書かせる
+              output: { cssVariables: false },
             });
             const { svg } = await mermaid.render(id, code);
             const holder = document.createElement('div');
@@ -141,15 +150,17 @@ if (targets.length) {
             el.setAttribute('width', String(width));
             el.setAttribute('height', String(height));
             el.removeAttribute('style');
-            // 端末のフォントの幅が測ったときより広くても、文字が欠けないようにする
-            el.querySelector('style')?.prepend(`#${id} foreignObject{overflow:visible}`);
             return { svg: new XMLSerializer().serializeToString(el), width, height };
           },
-          { id, code, theme, fontFamily: FONT_FAMILY, wrappingWidth: WRAPPING_WIDTH },
+          { id, code, theme, fontFamily: FONT_FAMILY, flowchart: FLOWCHART },
         );
         writeFileSync(join(outDir, fileName(id, suffix)), `${result.svg}\n`);
+        if (size && (size.width !== result.width || size.height !== result.height)) {
+          throw new Error(`${id}: ライト用とダーク用の大きさが違う`);
+        }
         size = { width: result.width, height: result.height };
       }
+      if (!size) continue;
       manifest[id] = { hash: diagramHash(code), ...size };
       console.log(`${id}: ${size.width}×${size.height}`);
     }
